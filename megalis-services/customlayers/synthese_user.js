@@ -101,4 +101,25 @@
           }
   });
   mviewer.customLayers.synthese_user.handle = false;
+
+  const source = synthese_user.layer.getSource();
+  let pendingLoads = 0;
+
+  function updateLoadingIndicator() {
+    const indicator = document.getElementById("loading-synthese_user");
+    if (indicator) {
+      indicator.style.display = pendingLoads > 0 ? "" : "none";
+    }
+  }
+
+  synthese_user.updateLoadingIndicator = updateLoadingIndicator;
+
+  source.on("featuresloadstart", () => {
+    pendingLoads++;
+    updateLoadingIndicator();
+  });
+  source.on(["featuresloadend", "featuresloaderror"], () => {
+    pendingLoads--;
+    updateLoadingIndicator();
+  });
   }

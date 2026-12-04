@@ -50,6 +50,10 @@
     border-color: #d8d8d8 !important;
 }
 
+#loading-indicator {
+	color: var(--mv-color-primary)!important;
+}
+
 /* Menu */
 .menu-theme-layers-name {
     font-weight: 700;
@@ -62,12 +66,18 @@
 /* Legend */
 
 .layerdisplay-titleLabel {
-    font-weight: bold;
+    font-weight: bold!important;
+}
+
+/* Addons filter */
+
+#filterbtn{
+  display: none;
 }
 
 /* Template - style pour les services */
 
-/* VARIABLES COMMUNES                         */
+/* VARIABLES COMMUNES */
 
 .service-template {
     --colorcommonservice: #000000;
@@ -82,7 +92,7 @@
     --service-gap: 20px;
 }
 
-/* INFORMATIONS SUR LA COLLECTIVITÉ           */
+/* INFORMATIONS SUR LA COLLECTIVITÉ */
 
 .service-template .title-feature {
   	color: var(--colorcommonservice);

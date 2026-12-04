@@ -1,901 +1,663 @@
 {{#features}}
-	<li class="item" id ="templateRight" style="">
-		<h3 class="s-title-feature">{{organisme}}</h3>
-		<div id="select-features-list">
+	<li class="item service-template service-synthese" data-level="{{level}}" data-year="{{annee}}" data-siren="{{siren}}" data-insee="{{code_insee}}" data-epci="{{siren_epci}}" data-adherent="{{adherent}}">
+		<h3 class="title-feature">{{organisme}}</h3>
+		<div class="select-features-list">
 			<span class="select-features">{{level}}</span>
 			<span class="select-features">{{annee}}</span>
 			<span class="select-features">SIREN : {{siren}}</span>
-			<!-- Alerte: Chiffres de l'année en cours -->
-			<p class="warning warning-info{{annee}}">Les informations affichées représentent l'année en cours</p>
-			<span class="select-features">Adhésion nouveau bouquet :  {{ADHESIONS-2025-2029-SUIVI_RETOUR-2025-2029}}</span>
 		</div>
-		
-
-		<!-- Localisation géo n+1 -->
-		<div id="loc-geo-org-{{level}}">
-			<p><span class="fas fa-map-marker-alt"></span> Organisme situé dans l'intercommunalité {{nom_epci}}</p>
-		</div>
-
-
-		<!-- /.Localisation géo n+1 -->
-
-
-
-		<!-- Condition d'affichage -->
-		<div id="s-user-{{adherent}}">
-		    <!-- L'entité utilise le service -->
-			<div class="s-user-service-oui">
-				<div id="user-synthese">
-				    <h4 class="s-title-feature">Usages des services</h4>
-					<div class="row">
-						<div class="col-sm-8" id="service-list">
-							<div class="s-block-grey s-service-block" id="sdm-{{service_sdm}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/marches.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Salles des marchés publics</span>
-									<span class="s-service-subtitle s-sub-{{service_sdm}}"> {{nb_procedure}} procédure(s) lancée(s)</span>
-								</div>
-							</div>
-							<div class="s-block-grey s-service-block" id="idelibre-{{service_idelibre}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/idelibre.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Convocation électronique des élus (I-delibRe)</span>
-								</div>
-							</div>
-							<div class="s-block-grey s-service-block" id="actes-{{service_actes}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/flux_actes.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Télétransmission des actes</span>
-									<span class="s-service-subtitle s-sub-{{service_actes}}"> {{nb_actes}} acte(s) transmi(s)</span>
-									<!--<span class="s-service-subtitle s-sub-{{service_actes}}"> dont {{nb_delib_publie}} délibération(s) publiée(s) en opendata</span>-->
-								</div>
-							</div>
-							<div class="s-block-grey s-service-block" id="pes-{{service_pes}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/flux_pes.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Télétransmission des flux PES</span>
-									<span class="s-service-subtitle s-sub-{{service_pes}}"> {{nb_pes}} PES transmi(s)</span>
-								</div>
-							</div>
-							<div class="s-block-grey s-service-block" id="parapheur-{{service_parapheur}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/parapheur.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Parapheur électronique</span>
-									<span class="s-service-subtitle s-sub-{{service_parapheur}}">Type : {{offre_parapheur}}</span>
-								</div>
-							</div>
-							<div class="s-block-grey s-service-block" id="partage-{{service_partage}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/partage.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Service de Partage et collaboration</span>
-								</div>
-							</div>
-							<div class="s-block-grey s-service-block" id="cyber-{{service_cyber}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/cyber.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Accompagnement cybersécurité</span>
-								</div>
-							</div>
-							<div class="s-block-grey s-service-block" id="sobriete-{{service_sobriete}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/sobriete.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Accompagnement sobriété numérique</span>
-								</div>
-							</div>
-								<div class="s-block-grey s-service-block" id="accessibilite-{{service_accessibilite}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/accessibilite.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Accompagnement accessibilité numérique</span>
-								</div>
-							</div>
-							<div class="s-block-grey s-service-block" id="opendata-{{opendata_publie}}">
-								<div class="s-icon-block">
-										<img class="s-icon" src="apps/megalis-services/img/opendata.svg">
-								</div>
-								<div class="s-service-block-info">
-									<span class="s-service-title">Publication en opendata</span>
-									<span class="s-service-subtitle s-sub-{{opendata_publie}}">sur data.gouv.fr</span>
-								</div>
-							</div>
-
-							
-						</div>
-						<div class="col-sm-4" id="collectivite-number">
-							<div class="s-block-grey s-service-block-num center" id="date">
-								<span class="s-service-number" style="font-size: 14px; margin: 15px 0px;">{{date_adhesion}}</span>
-								<span class="s-service-titlenumber">Date d'ahésion au bouquet de services</span>
-								<span class="s-service-subtitlenumber">pour l'entité sélectionnée</span>
-							</div>
-							<div class="s-block-grey s-service-block-num center" id="comptes">
-								<img class="icon" src="apps/megalis-services/img/s-user.svg" style="width: 45px;">
-								<span class="s-service-number">{{nb_agent_megalis}}</span>
-								<span class="s-service-titlenumber">Nombre de comptes actifs</span>
-								<span class="s-service-subtitlenumber">pour l'entité électionnée</span>
-							</div>
-							<div class="s-block-grey s-service-block-num center" id="nb_service">
-							    <img class="icon" src="apps/megalis-services/img/user_service.svg" style="width: 45px;">
-								<span class="s-service-number" id="nb_serv_num_{{siren}}"></span>
-								<span class="s-service-titlenumber">Services numériques utilisés</span>
-								<span class="s-service-subtitlenumber">pour l'entité sélectionnée</span>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div id="user-numberkey">
-					<div class="row" id="NumberCommunes_{{level}}">
-						<h4 class="s-title-feature">Chiffres clés du territoire</h4>
-						<div class="s-block-numberkey" id="numberpop">
-								<div class="s-icon-numberkey">
-										<img class="s-numberkey" src="apps/megalis-services/img/pop.svg" >
-								</div>
-								<div class="s-numberkey-block-info">
-									<p class="s-numberkey-number" ><span id="nb_pop_commune_{{siren}}"></span> habitants</p>
-									<span class="s-numberkey-subtitlenumber">pour l'entité sélectionnée en 2022</span>
-								</div>
-						</div>
-						<p class="s-title-Table">Services utilisés par organisme pour l'année en cours :</p>
-						<div class="serviceInfosTable" >
-							<table class="serviceTable" id="serviceTableCom_{{siren}}">
-								<thead class="titleTable">
-									<th class="nom">Organisme(s)</th>
-									<th class="service_label">Salle des marchés</th>
-									<th class="service_label">IdeliBre</th>
-									<th class="service_label">Actes</th>
-									<th class="service_label">PES</th>
-									<th class="service_label">Parapheur</th>
-									<th class="service_label">Cyber</th>
-									<th class="service_label">Partage</th>
-									<th class="service_label">Sobriété</th>
-									<th class="service_label">Accessibilité</th>
-								</thead>
-								<tbody></tbody>
-							</table>
-							<div id="noAdherent_{{siren}}"></div>
-						</div>
-					</div>
-					<div class="row" id="NumberEPCI_{{level}}">
-						<h4 class="s-title-feature">Chiffres clés du territoire</h4>
-						<div class="s-block-numberkey" id="numberpop">
-								<div class="s-icon-numberkey">
-										<img class="s-numberkey" src="apps/megalis-services/img/pop.svg" >
-								</div>
-								<div class="s-numberkey-block-info">
-									<p class="s-numberkey-number" ><span id="nb_pop_epci_{{siren}}"></span> habitants</p>
-									<span class="s-numberkey-subtitlenumber">pour l'entité sélectionnée en 2022</span>
-								</div>
-						</div>
-						<p class="s-title-Table">Services utilisés par organisme pour l'année en cours :</p>
-						<div class="serviceInfosTable" >
-							<table class="serviceTable" id="serviceTableEPCI_{{siren}}">
-								<thead class="titleTable">
-									<th class="nom">Organismes</th>
-									<th class="service_label">Salle des marchés</th>
-									<th class="service_label">IdeliBre</th>
-									<th class="service_label">Actes</th>
-									<th class="service_label">PES</th>
-									<th class="service_label">Parapheur</th>
-									<th class="service_label">Cyber</th>
-									<th class="service_label">Partage</th>
-									<th class="service_label">Sobriété</th>
-									<th class="service_label">Accessibilité</th>								
-								</thead>
-								<tbody></tbody>
-							</table>
-						</div>
-					</div>
-				</div>
-
-			<!-- /.OUI-->
+		<div class="synthese-adherent">
+			<div class="synthese-meta">
+				<span>
+					<i class="ri-calendar-check-line"></i> Adhérente depuis le {{date_adhesion}}
+				</span>
+				<span>
+					<i class="ri-group-line"></i>
+					<strong>{{nb_agent_megalis}}</strong> compte(s) actif(s) </span>
 			</div>
-			<!-- ************** -->
-			<!-- L'entité n'utilise pas le service -->
-			<div class="s-user-service-non">
-				<div class="s-icon-block">
-					<img class="s-icon" src="apps/megalis-services/img/user.svg">
+			<section class="synthese-panel">
+				<h4>Services numériques utilisés</h4>
+				<div class="synthese-score">
+					<strong class="synthese-count"></strong>
+					<span class="synthese-percent"></span>
 				</div>
-				<h2 class="s-user-title-feature">Oops !</h2>
-				<p class="text-feature">Il semble que cette collectivité n'a pas encore utilisé les services numériques proposés par Mégalis Bretagne cette année.</p>
-				<div class="btn-link-user">
-					<a href="https://services.megalis.bretagne.bzh/conventions-et-charte/" target="_blank">En savoir plus</a>
+				<progress class="synthese-progress" value="0" max="10" aria-label="Services utilisés"></progress>
+				<div class="synthese-list">
+					<div class="synthese-service" data-service-status="{{service_sdm}}" data-field="service_sdm" data-label="Salles des marchés publics" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/marches.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Salles des marchés publics</strong>
+							<span class="synthese-used">{{nb_procedure}} procédures lancées</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/salle-des-marches-publics/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_idelibre}}" data-field="service_idelibre" data-label="Convocation électronique des élus (I-delibRe)" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/idelibre.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Convocation électronique des élus (I-delibRe)</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/convocation-electronique-des-elus/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_actes}}" data-field="service_actes" data-label="Télétransmission des actes" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/flux_actes.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Télétransmission des actes</strong>
+							<span class="synthese-used">{{nb_actes}} actes transmis</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/teletransmission-des-actes-en-prefecture/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_pes}}" data-field="service_pes" data-label="Télétransmission des flux PES" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/flux_pes.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Télétransmission des flux PES</strong>
+							<span class="synthese-used">{{nb_pes}} flux transmis</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/teletransmission-des-flux-comptables-en-tresorerie/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_parapheur}}" data-field="service_parapheur" data-label="Parapheur électronique" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/parapheur.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Parapheur électronique</strong>
+							<span class="synthese-used">Type : {{offre_parapheur}}</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/parapheur-electronique/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_partage}}" data-field="service_partage" data-label="Partage et collaboration" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/partage.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Partage et collaboration</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/partage-et-collaboration-3/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<!--<div class="synthese-service" data-service-status="{{service_cyber}}" data-field="service_cyber" data-label="Accompagnement cybersécurité" style="--service-color: #4d4d4d">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/cyber.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Accompagnement cybersécurité</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>-->
+					<div class="synthese-service" data-service-status="{{service_sobriete}}" data-field="service_sobriete" data-label="Accompagnement sobriété numérique" style="--service-color: #07BBB1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/sobriete.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Accompagnement sobriété numérique</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/parcours-sobriete-numerique-3/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_accessibilite}}" data-field="service_accessibilite" data-label="Accompagnement accessibilité numérique" style="--service-color: #07BBB1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/accessibilite.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Accompagnement accessibilité numérique</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/parcours-accessibilite-numerique-3/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{opendata_publie}}" data-field="opendata_publie" data-label="Publication en opendata" style="--service-color: #FD4B1E">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/opendata.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Publication en opendata</strong>
+							<span class="synthese-used">Sur data.gouv.fr</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/opendata/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
 				</div>
-			<!-- /.NON-->
-			</div>
+			</section>
+			<section class="synthese-territory pb-4" hidden>
+				<h4>Chiffres clés du territoire</h4>
+				<div class="synthese-panel">
+					<div class="synthese-territory-kpis">
+						<div>
+							<i class="ri-group-line"></i>
+							<strong class="synthese-pop">…</strong>
+							<small>Habitants en 2022</small>
+						</div>
+						<div>
+							<i class="ri-government-line"></i>
+							<strong class="synthese-org-count">…</strong>
+							<small class="synthese-org-label"></small>
+						</div>
+					</div>
+				</div>
+				<h4>Usages numériques du territoire</h4>
+				<div class="synthese-table-wrap mb-4" tabindex="0" aria-label="Tableau des usages">
+					<table class="synthese-table">
+						<thead></thead>
+						<tbody></tbody>
+					</table>					
+					<p class="synthese-territory-message" role="status">Chargement des usages…</p>
+				</div>
+			</section>
 		</div>
-
+		<div class="synthese-non-adherent synthese-panel my-4" hidden>
+			<p>Il semble que cette collectivité n'est pas utilisé les services numériques proposés par Mégalis Bretagne en {{annee}}</p>
+			<a class="service-button" href="https://services.megalis.bretagne.bzh/adhesion-conventions-et-charte/" target="_blank" rel="noopener noreferrer">En savoir plus <i class="ri-arrow-right-up-line"></i>
+			</a>
+		</div>
 	</li>
-
-
+{{/features}}
 <style>
-
-	/* Définition des propriétés de style pour le service */
-	:root {
-		--mycolor:#161A30;
-		--mycolorsdm:#41426a;
-		--mycoloridelibre:#4657a3;
-		--mycoloractes:#146cb1;
-		--mycolorpes:#146cb1;
-		--mycolorparapheur:#62bdff;
-		--mycolorpartage:#afdde9;
-		--mycoloropendata:#e6807c;
-		--mycolorcyber:#4d4d4d;
-		--mycolorsobriete:#348379;
-		--mycoloraccessibilite:#ff9955;
-		--myfont:'Inter', sans-serif;
-	}
-	/* */
-
-	#templateRight {
-		padding: 10px;
+	/* Styles propres a la synthese. Le titre et les badges utilisent le theme commun. */
+	.service-synthese {
+		--service-color: #1f2025;
+		--service-stat-gap: 15px;
+		min-width: 0;
 	}
 
-	.s-title-feature {
-		color: var(--mycolor);
-	    font-family: var(--myfont);
-	    font-size: 19px;
-	    line-height: 1.2;
-		font-weight: 700;
+	.service-synthese [hidden] {
+		display: none !important;
 	}
 
-	h4.s-title-feature {
+	.service-synthese .synthese-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 16px;
+		margin: 12px 0;
+		font-size: 12px;
+		color: #555;
+	}
+
+	.service-synthese .synthese-warning {
+		font-size: 11px;
+		font-style: italic;
+	}
+
+	.service-synthese h4 {
 		font-size: 18px;
 		font-weight: 600;
+		margin: 0 0 12px;
+		font-family: var(--mvcustom-fontSignika);
 	}
 
-	.subtitle-feature {
-		color: var(--mycolor);
-		font-family:var(--myfont);
-		font-size:18px;
-		margin-top:7%;
-		line-height:1;
-	}
-
-	.text-feature, p {
-		font-family:var(--myfont);
-		color:#555;
-		font-size:13px;
-	}
-
-	.s-block-grey {
-    	border-radius: 20px;
-    	background-color: #e2e2e28f;
-	}
-
-	.center{
-    	text-align:center;
-	}
-
-	/* Critères de selection des entités */
-
-	span.select-features {
-		background-color: var(--mycolor);
-		padding: 5px 10px;
-		color: white;
-		font-size: 11px;
-		font-family: var(--myfont);
-		border-radius: 12px;
-	}
-
-	/* Message d'alerte sur la validité des informations */
-
-	p.warning {
-		font-size: 11px!important;
-		font-style: italic!important;
-		font-weight: 500!important;
-		margin: 10px 0px;
-	}
-
-	.warning-info2019, .warning-info2020 {
-		display:none;
-	}
-
-	.warning-info2021{
-		display:block;
-	}
-
-	/* --- COLLECTIVITES USERS --- */
-
-	/* Affichage du contenu selon adherents O/N */
-	#s-user-OUI .s-user-service-non {
-		display:none;
-	}
-
-	#s-user-NON .s-user-service-oui {
-		display:none;
-	}
-
-	/* Mise en fome USER-OUI */
-
-	#user-synthese {
-		margin: 15px 0px;
-	}
-
-	/* Blocks des services */
-
-	.s-service-block {
-		padding: 15px 20px;
-		margin: 10px 0px;
-	}
-
-	.s-service-block-info {
-		padding: 5px 0px 10px 70px;
-	}
-
-	.s-user-service-oui .s-icon-block {
-		width: 45px;
-		padding: 12px;
-		background-color: #9e9e9e40;
+	.service-synthese .synthese-panel {
+		border: 1px solid #e2e2e2;
 		border-radius: 15px;
-		position: absolute;
+		padding: 15px;
+		background: white;
+		min-width: 0;
 	}
 
-	p.s-service-title {
-		font-size: 14px;
-		font-weight: 600;
-		padding: 10px 0px 0px;
-		margin: 0;
-	}
-
-	/* Style par defaut */
-	.s-service-block-info span {
+	.synthese-score {
 		display: flex;
-		color: #9e9e9e96;
-		font-family: var(--myfont);
+		flex-direction: row;
+		align-items: baseline;
+		justify-content: space-between;
 	}
 
-	span.s-service-title {
-		font-weight: 500;
+	.service-synthese .synthese-score strong {
+		font-size: 18px;
 	}
 
-	.s-sub-OUI {
-		color: #777777!important;
+	.service-synthese .synthese-percent {
+		color: #666;
+		margin-left: 6px;
 	}
 
-	/* Couleurs des services selon les services utilisés */
-	/* OPENDATA */
-	#opendata-OUI .s-service-title {
-		color: var(--mycoloropendata);
-	}
-	#opendata-OUI .s-icon-block {
-		background-color: var(--mycoloropendata);
-	}
-	/* SDM */
-	#sdm-OUI .s-service-title {
-		color: var(--mycolorsdm);
-	}
-	#sdm-OUI .s-icon-block {
-		background-color: var(--mycolorsdm);
-	}
-
-	/* Idelibre */
-	#idelibre-OUI .s-service-title {
-		color: var(--mycoloridelibre);
-	}
-	#idelibre-OUI .s-icon-block {
-		background-color: var(--mycoloridelibre);
-	}
-
-	/* Actes*/
-	#actes-OUI .s-service-title {
-		color: var(--mycoloractes);
-	}
-	#actes-OUI .s-icon-block {
-		background-color: var(--mycoloractes);
-	}
-
-	/* PES*/
-	#pes-OUI .s-service-title {
-		color: var(--mycolorpes);
-	}
-	#pes-OUI .s-icon-block {
-		background-color: var(--mycolorpes);
-	}
-
-	/* Parapheur*/
-	#parapheur-OUI .s-service-title {
-		color: var(--mycolorparapheur);
-	}
-	#parapheur-OUI .s-icon-block {
-		background-color: var(--mycolorparapheur);
-	}
-
-
-	/* Cyber*/
-	#cyber-OUI .s-service-title {
-		color: var(--mycolorcyber);
-	}
-	#cyber-OUI .s-icon-block {
-		background-color: var(--mycolorcyber);
-	}
-
-		/* Sobriété*/
-	#sobriete-OUI .s-service-title {
-		color: var(--mycolorsobriete);
-	}
-	#sobriete-OUI .s-icon-block {
-		background-color: var(--mycolorsobriete);
-	}
-
-			/* Accessibilité*/
-	#accessibilite-OUI .s-service-title {
-		color: var(--mycoloraccessibilite);
-	}
-	#accessibilite-OUI .s-icon-block {
-		background-color: var(--mycoloraccessibilite);
-	}
-
-	/* Partage et collaboration*/
-	#partage-OUI .s-service-title {
-		color: var(--mycolorpartage);
-	}
-	#partage-OUI .s-icon-block {
-		background-color: var(--mycolorpartage);
-	}
-
-		/*** Service number ***/
-	.s-service-block-num span {
+	.service-synthese .synthese-progress {
 		display: block;
-		font-family: var(--myfont);
-		line-height: 1.3;}
-
-	.s-service-block-num {
-		padding: 15px 12px;
-		margin: 15px 0px;
+		width: 100%;
+		height: 6px;
+		border: 0;
+		border-radius: 6px;
+		overflow: hidden;
+		appearance: none;
+		background: #eee;
+		margin: 8px 0 14px;
 	}
 
-	.s-service-number {
-		font-size: 25px;
-		font-weight: 700;
-		color: var(--mycolor);
+	.service-synthese progress::-webkit-progress-bar {
+		background: #eee;
 	}
 
-	span.s-service-subtitlenumber {
-		font-size: 10px;
-		font-style: italic;
-		color: #777;
+	.service-synthese progress::-webkit-progress-value {
+		background: var(--service-color);
+		border-radius: 6px;
 	}
 
-	span.s-service-titlenumber {
-		color: var(--mycolor);
-		font-weight: 500;
-		line-height:1.2;
-		margin:5px 0px
+	.service-synthese progress::-moz-progress-bar {
+		background: var(--service-color);
+		border-radius: 6px;
 	}
 
-	.s-service-block-num .icon {
-		margin: 10px;
+	.service-synthese .synthese-list {
+		border-top: 1px solid #e2e2e2;
 	}
 
-	/* --- Mise en fome USER-NON --- */
-
-	.s-user-service-non {
-		text-align:center;
-		padding: 50px;
+	.service-synthese .synthese-service {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 12px 0;
+		border-bottom: 1px solid #eee;
 	}
 
-	.s-user-service-non .s-icon-block {
-		background-color: var(--mycolor);
-		opacity: 0.8;
-		width: 60px;
-		border-radius: 15px;
-		padding: 12px;
-		margin: 0 auto;
+	.service-synthese .synthese-service:last-child {
+		border-bottom: 0;
 	}
 
-	h2.s-user-title-feature {
-		font-weight: 600!important;
-		color: var(--mycolor);
+	.service-synthese .synthese-icon {
+		position: static;
+		flex: 0 0 40px;
+		height: 40px;
+		border-radius: 10px;
+		background: var(--service-color);
+		display: grid;
+		place-items: center;
 	}
 
-	.btn-link-user {
-		margin:40px 0px;
+	.service-synthese .synthese-icon img {
+		width: 22px;
+		height: 22px;
+		object-fit: contain;
 	}
 
-	.btn-link-user a{
-		font-family: var(--myfont);
-		border: solid 1px #161A30;
-		color: #161A30;
-		padding: 8px 12px;
-		border-radius: 8px;
-		margin: 40px 0px;
+	.service-synthese .synthese-info {
+		flex: 1;
+		min-width: 0;
+		font-size: 13px;
+		overflow-wrap: anywhere;
 	}
 
-	.btn-link-user a:hover {
-		background-color: #161A30;
-		color: white!important;
-		-webkit-transition: background-color 0.5s ease-out;
-		-moz-transition: background-color 0.5s ease-out;
-		-o-transition: background-color 0.5s ease-out;
-		transition: background-color 0.5s ease-out;
+	.service-synthese .synthese-info span {
+		display: none;
+		font-size: 12px;
 	}
 
-	/* Hab */
-	.s-block-numberkey {
-		background-color: var(--mycolor);
-		border-radius: 15px;
-		color: white;
-		font-family: var(--myfont);
-		padding: 15px 20px;
+	.service-synthese .synthese-service[data-service-status="OUI"] .synthese-used,
+	.service-synthese .synthese-service[data-service-status="NON"] .synthese-unused,
+	.service-synthese .synthese-service:not([data-service-status="OUI"]):not([data-service-status="NON"]) .synthese-missing {
+		display: block;
 	}
 
-	#user-numberkey .row {
-		margin: 0;
+	.service-synthese .synthese-service:not([data-service-status="OUI"]) .synthese-icon {
+		background: #ddd;
 	}
 
-	.s-numberkey-block-info {
-		padding: 0px 0px 0px 80px;
+	.service-synthese .synthese-service:not([data-service-status="OUI"]) .synthese-icon img {
+		filter: grayscale(1) brightness(.65);
 	}
 
-	.s-icon-numberkey {
-		position: absolute;
+	.service-synthese .synthese-ok,
+	.service-synthese .synthese-no {
+		display: none;
 	}
 
-	p.s-numberkey-number {
-		color: white;
-		font-size: 16px;
-		font-weight: 500;
-		margin: 0;
+	.service-synthese [data-service-status="OUI"]>.synthese-ok {
+		display: inline;
+		color: #0F7375;
 	}
 
-	span.s-numberkey-subtitlenumber {
-		font-style: italic;
+	.service-synthese [data-service-status="NON"]>.synthese-no, 
+	.service-synthese .synthese-service:not([data-service-status="OUI"]) .synthese-info {
+		display: inline;
+		color: #999;
 	}
 
-	img.s-numberkey {
-		margin: 0px 10px;
-		width: 40px;
+	.service-synthese .synthese-actions {
+		display: flex;
+		gap: 4px;
+		flex-shrink: 0;
 	}
 
-	/*** ---- Gestion des conditions d'affichages de la localisation ---- **/
-	#loc-geo-org-Région, #loc-geo-org-Département, #loc-geo-org-Intercommunalité {
-		display:none;
+	.service-synthese .synthese-actions a,
+	.service-synthese .synthese-actions button {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border: 1px solid #ddd;
+		border-radius: 7px;
+		color: #555;
+		background: white;
+		padding: 0;
+		text-decoration: none;
+		cursor: pointer;
 	}
 
-	/*** ---- Gestion des conditions d'affichages du tableau ---- **/
-
-	#NumberCommunes_Région, #NumberCommunes_Autres, #NumberCommunes_Département, #NumberCommunes_Intercommunalité {
-		display:none;
+	.service-synthese .synthese-actions a:hover,
+	.service-synthese .synthese-actions button:hover {
+		background: #ededed;
 	}
 
-	#NumberEPCI_Région, #NumberEPCI_Autres, #NumberEPCI_Département, #NumberEPCI_Commune {
-		display:none;
+	.service-synthese .synthese-territory {
+		margin-top: 24px;
 	}
 
-	/* Table */
-	.s-title-Table {
-		color: var(--mycolor);
-		font-weight: 500;
-		margin: 20px 0px -10px 0px!important;
+	.service-synthese .synthese-territory-kpis {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
 	}
 
-	.serviceInfosTable {
-		margin: 20px 0px;
+	.service-synthese .synthese-territory-kpis strong {
+		font-size: 22px;
 	}
 
-	.serviceTable {
-		margin: 20px 0px;
-		color: var(--mycolor);
-		font-family: var(--myfont);
-		border-bottom: 2px solid var(--mycolor);
+	.service-synthese .synthese-territory-kpis small {
+		display: block;
+		color: #666;
 	}
 
-	.titleTable th {
-		background-color: var(--mycolor);
-		color: white;
-		font-size:11px;
-		font-weight: 500;
-		padding: 5px;
+	.service-synthese .synthese-table-wrap {
+		overflow: auto;
+		max-height: 350px;
+		max-width: 100%;
+		margin-top: 10px;
 	}
 
-	th.service_label {
-		width: 18px;
+	.service-synthese .synthese-territory>h4:not(:first-child) {
+		margin-top: 20px;
 	}
 
-	.uts td {
-		padding: 5px 0px;
-		line-height: 1.1;
+	.service-synthese .synthese-table {
+		border-collapse: separate;
+		border-spacing: 0;
+		width: 100%;
 		font-size: 11px;
 	}
 
-	.serviceNON,.serviceOUI {
-		font-size: 20px!important;
+	.service-synthese .synthese-table th,
+	.service-synthese .synthese-table td {
+		padding: 2px;
+		border-bottom: 1px solid #eee;
 		text-align: center;
+		background: white;
 	}
 
-	td.serviceOUI a {
-		color: var(--mycolor);
+	.service-synthese .synthese-table th {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		background: #1f2025;
+    	color: white;
+		padding: 10px 2px;
 	}
 
-	td.serviceNON a {
-		color: #9e9e9e42;
+	.service-synthese .synthese-table tr> :first-child {
+		position: sticky;
+		left: 0;
+		text-align: left;
+		min-width: 120px;
+		z-index: 1;
 	}
 
-	table#serviceTableCom tr:nth-child(odd) {
-		background-color: #c5c5c540;
+	.service-synthese .synthese-table th:first-child {
+		z-index: 3;
 	}
 
-	table#serviceTableEPCI tr:nth-child(odd) {
-		background-color: #c5c5c540;
+	.service-synthese .synthese-table img {
+		width: 18px;
+		height: 18px;
 	}
 
-	/**
- * Tooltip Styles
- */
- .uts a:hover {
-		color: #5fc0c3;
+	.service-synthese .synthese-table .used {
+		color: #0F7375;
+    	font-size: 15px;
 	}
 
-/* Add this attribute to the element that needs a tooltip */
-[data-tooltip] {
-  position: relative;
-  z-index: 2;
-  cursor: pointer;
-}
+	.service-synthese .synthese-table td i {
+		display: inline-block;
+		transition: transform 0.2s ease;
+	}
 
-/* Hide the tooltip content by default */
-[data-tooltip]:before,
-[data-tooltip]:after {
-  visibility: hidden;
-  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
-  filter: progid: DXImageTransform.Microsoft.Alpha(Opacity=0);
-  opacity: 0;
-  pointer-events: none;
-}
+	.service-synthese .synthese-table td:hover i {
+		transform: scale(1.25);
+	}
 
-/* Position tooltip above the element */
-[data-tooltip]:before {
-  position: absolute;
-  bottom: 150%;
-  left: 50%;
-  margin-bottom: 5px;
-  margin-left: -80px;
-  padding: 4px 2px;
-  width: 120px;
-  -webkit-border-radius: 3px;
-  -moz-border-radius: 3px;
-  border-radius: 3px;
-  background-color: var(--mycolor);
-  color: #fff;
-  content: attr(data-tooltip);
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.2;
-}
-
-/* Triangle hack to make tooltip look like a speech bubble */
-[data-tooltip]:after {
-  position: absolute;
-  bottom: 150%;
-  left: 50%;
-  margin-left: -5px;
-  width: 0;
-  border-top: 5px solid var(--mycolor);
-  border-right: 5px solid transparent;
-  border-left: 5px solid transparent;
-  content: " ";
-  font-size: 0;
-  line-height: 0;
-}
-
-/* Show tooltip content on hover */
-[data-tooltip]:hover:before,
-[data-tooltip]:hover:after {
-  visibility: visible;
-  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
-  filter: progid: DXImageTransform.Microsoft.Alpha(Opacity=100);
-  opacity: 1;
-}
-
-
-
-
+	.service-synthese .synthese-table .unused {
+		color: #999;
+	}
+	.synthese-territory-message {
+		font-size: small;
+		font-style: italic;
+	}
 
 </style>
-
-<script type="text/javascript">
-
-	// Récupération du code_geo de l'entité selectionnée
-  	var c_geo = [];
-    c_geo.push('{{code_insee}}');
-
-	var c_siren = [];
-    c_siren.push('{{siren_epci}}');
-
-	// Définition d'une fonction Arrondir et séparateurs de milliers
-
-	function Arrondir( nomber, nbApVirg ) {
-		return ( parseInt(nomber * Math.pow(10,nbApVirg) + 0.5) ) / Math.pow(10,nbApVirg);
-	}
-
-	function formatMillier( nombre ) {
-	var nbrArrnd = Arrondir(nombre, 0);
-		return new Intl.NumberFormat().format( nbrArrnd );
-	}
-
-
-	// Définition d'une fonction get_wfsdata
-	function get_wfsdata(url, args, callback) {
-			var qs = {
-				"service" : "WFS",
-				"version" : "2.0.0",
-				"request" : "GetFeature",
-				"outputFormat" : "application/json"
-			};
-			$.getJSON(url + $.param($.extend(qs, args)), callback);
-		}
-
-	//// COMMUNES
-	// Calcul du nombre de service utilisés par une entité
-
-    var services_{{siren}} = "{{service_idelibre}} {{service_sdm}} {{service_actes}} {{service_pes}} {{service_parapheur}} {{opendata_publie}} {{service_cyber}} {{service_sobriete}} {{service_accessibilite}} {{service_partage}}";
-    var nb_service_{{siren}} = services_{{siren}}.split("OUI").length - 1;
-    document.getElementById("nb_serv_num_{{siren}}").innerHTML=nb_service_{{siren}};
-
-	// Chiffres clés population pour la commune
-
-	get_wfsdata("https://ows.region-bretagne.fr/geoserver/rb/wfs?",
-        {
-            "typeNames" : "rp_struct_pop_geom",
-            "propertyName" : "p_pop",
-            "CQL_FILTER" : "code_geo="+ c_geo +"AND millesime=2022"
-        },
-        function (data) {
-
-          // Transformation de la donnée JSON
-          var dataPopC_{{siren}} = data;
-
-          var features_{{siren}} = [];
-          features_{{siren}} = dataPopC_{{siren}}.features;
-
-          var jproperties_{{siren}} = dataPopC_{{siren}}.features.map(function (el) {
-            return el.properties;
-          });
-
-          var dataPopC_{{siren}} = jproperties_{{siren}}.map(function(obj) {
-            return obj.p_pop;
-		  });
-
-          document.getElementById("nb_pop_commune_{{siren}}").innerHTML=formatMillier(dataPopC_{{siren}});
-    });
-
-	// Tables des services pour le level Autres
-
-	 $.getJSON("https://geobretagne.fr/geoserver/megalis/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&typeName=services_organisme&OUTPUTFORMAT=application/json&PROPERTYNAME=organisme,adherent,service_idelibre,service_sdm,service_actes,service_pes,service_parapheur,service_cyber,service_partage,service_sobriete,service_accessibilite&CQL_FILTER=code_insee%3D{{code_insee}}%20AND%20annee%3D2026%20AND%20level%3D%27Autres%27", function(result) {
-
-        var datajson_{{siren}} = result;
-
-        var dataserviceC_{{siren}} = datajson_{{siren}};
-
-        var features_{{siren}} = [];
-        features_{{siren}} = dataserviceC_{{siren}}.features;
-
-        var jproperties_{{siren}} = dataserviceC_{{siren}}.features.map(function (el) {
-            return el.properties;
+<script>
+(function () {
+    // Requête WFS commune aux données de population et d'usages.
+    async function getWfs(url, layer, fields, filter) {
+        const params = new URLSearchParams({
+            service: 'WFS',
+            version: '2.0.0',
+            request: 'GetFeature',
+            outputFormat: 'application/json',
+            typeNames: layer,
+            propertyName: fields,
+            CQL_FILTER: filter
         });
-        console.log(jproperties_{{siren}});
+        const response = await fetch(url + '?' + params);
+        if (!response.ok) throw new Error('Erreur WFS');
+        const data = await response.json();
+        return data.features.map(feature => feature.properties);
+    }
 
-		// Message quand pas d'adhérents sur la commune
-		var noAdherent = jproperties_{{siren}}.length;
+    // Initialisation de chaque fiche.
+    document.querySelectorAll('.service-synthese').forEach(async function (fiche) {
+        if (fiche.dataset.initialized) return;
+        fiche.dataset.initialized = 'true';
 
-		function noAdherentText(a) {
-			let result;
-			if (a > 0) {
-				result = '<p></p>';
-			} else {
-				result = "<p>Aucun siège social d'organisme adhérent sur ce territoire</p>";
-			}
-			return result;
-		}
-		var noa = noAdherentText(noAdherent);
-		$(noa).appendTo("#noAdherent_{{siren}}");
+        // 1. Affichage selon l'adhésion.
+        if (fiche.dataset.adherent !== 'OUI') {
+            fiche.querySelector('.synthese-adherent').hidden = true;
+            fiche.querySelector('.synthese-non-adherent').hidden = false;
+            return;
+        }
 
-		// Tableau des adhérents
+        // 2. Nombre de services utilisés et barre de progression.
+        const services = fiche.querySelectorAll('.synthese-service');
+        const total = services.length;
+        const utilises = fiche.querySelectorAll('.synthese-service[data-service-status="OUI"]').length;
+        fiche.querySelector('.synthese-count').textContent = utilises + ' / ' + total;
+        fiche.querySelector('.synthese-percent').textContent = Math.round(utilises * 100 / total) + ' %';
+        fiche.querySelector('.synthese-progress').max = total;
+        fiche.querySelector('.synthese-progress').value = utilises;
 
-        $.each(jproperties_{{siren}}, function(i,data){
-		//i is index of array
-		var r = "<tr class='uts'>"+
-					"<td class='nom_org adherent"+data.adherent+"'>"+data.organisme+"</td>"+
-					"<td class='service"+data.service_sdm+"'> <a data-tooltip='Salle des marchés publics : " + data.service_sdm+"'> ● </a></td>"+
-					"<td class='service"+data.service_idelibre+"'><a data-tooltip='IdeliBre : " + data.service_idelibre+"'> ● </td>"+
-					"<td class='service"+data.service_actes+"'><a data-tooltip='Télétransmission des actes : " + data.service_actes+"'> ● </td>"+
-					"<td class='service"+data.service_pes+"'><a data-tooltip='Télétransmission des PES : " + data.service_pes+"'> ● </td>"+
-					"<td class='service"+data.service_parapheur+"'><a data-tooltip='Parapheur électronique : " + data.service_parapheur+"'> ● </td>"+
-					"<td class='service"+data.service_cyber+"'><a data-tooltip='Accompagnement cybersécurité : " + data.service_cyber+"'> ● </td>"+
-					"<td class='service"+data.service_partage+"'><a data-tooltip='Partage et collaboration : " + data.service_partage+"'> ● </td>"+	
-					"<td class='service"+data.service_sobriete+"'><a data-tooltip='Accompagnement sobriété numérique : " + data.service_sobriete+"'> ● </td>"+	
-					"<td class='service"+data.service_accessibilite+"'><a data-tooltip='Accompagnement accessibilité numérique : " + data.service_accessibilite+"'> ● </td>"+					
-				"</tr>";
-		$(r).appendTo("#serviceTableCom_{{siren}}");
-		});
+        // 4. Le territoire est affiché uniquement pour les communes et EPCI.
+        const niveau = fiche.dataset.level;
+        const annee = fiche.dataset.year;
+        const siren = fiche.dataset.siren;
+        const insee = fiche.dataset.insee;
+        const epci = fiche.dataset.epci;
+        if (niveau !== 'Commune' && niveau !== 'Intercommunalité') return;
+        fiche.querySelector('.synthese-territory').hidden = false;
 
+        let codePopulation, filtre;
+        if (niveau === 'Intercommunalité') {
+            codePopulation = epci || siren;
+            filtre = 'siren_epci=' + siren + ' AND annee=' + annee + " AND level='Commune'";
+            fiche.querySelector('.synthese-org-label').textContent = 'Communes recensées';
+        } else {
+            codePopulation = insee;
+            filtre = 'code_insee=' + insee + ' AND annee=' + annee + " AND level='Autres'";
+            fiche.querySelector('.synthese-org-label').textContent = 'Autres organismes recensés';
+        }
 
+        // 5. Population en 2022.
+        const population = fiche.querySelector('.synthese-pop');
+        try {
+            const lignes = await getWfs(
+                'https://ows.region-bretagne.fr/geoserver/rb/wfs',
+                'rp_struct_pop_geom', 'p_pop',
+                'code_geo=' + codePopulation + ' AND millesime=2022'
+            );
+            population.textContent = '—';
+            if (lignes.length && lignes[0].p_pop != null && lignes[0].p_pop !== '') {
+                population.textContent = Number(lignes[0].p_pop).toLocaleString('fr-FR');
+            }
+        } catch (error) {
+            population.textContent = '—';
+            console.error(error);
+        }
+
+        // 6. Récupération des organismes et construction du tableau.
+        const message = fiche.querySelector('.synthese-territory-message');
+        try {
+            let champs = 'organisme';
+            services.forEach(function (service) {
+                champs += ',' + service.dataset.field;
+            });
+            const organismes = await getWfs(
+                'https://geobretagne.fr/geoserver/megalis/wfs',
+                'services_organisme', champs, filtre
+            );
+            fiche.querySelector('.synthese-org-count').textContent = organismes.length;
+            if (organismes.length === 0) {
+                message.textContent = 'Aucun organisme recensé';
+                return;
+            }
+            message.hidden = true;
+            organismes.sort((a, b) => (a.organisme || '').localeCompare(b.organisme || '', 'fr'));
+
+            // En-tête : un pictogramme par service.
+            const table = fiche.querySelector('.synthese-table');
+            const entete = table.tHead.insertRow();
+            const nom = document.createElement('th');
+            nom.textContent = 'Collectivités';
+            entete.append(nom);
+            services.forEach(function (service) {
+                const th = document.createElement('th');
+                const image = service.querySelector('img').cloneNode();
+                image.alt = service.dataset.label;
+                th.title = service.dataset.label;
+                th.append(image);
+                entete.append(th);
+            });
+
+            // Une ligne par organisme, une cellule par service.
+            organismes.forEach(function (organisme) {
+                const ligne = table.tBodies[0].insertRow();
+                ligne.insertCell().textContent = organisme.organisme || 'Non renseigné';
+                services.forEach(function (service) {
+                    const statut = organisme[service.dataset.field];
+                    const cellule = ligne.insertCell();
+                    cellule.title = service.dataset.label + ' : ' + statut;
+                    if (statut === 'OUI') {
+                        cellule.innerHTML = '<i class="ri-checkbox-circle-fill"></i>';
+                        cellule.className = 'used';
+                    } else if (statut === 'NON') {
+                        cellule.textContent = '–';
+                        cellule.className = 'unused';
+                    } else {
+                        cellule.innerHTML = '<i class="ri-question-line"></i>';
+                        cellule.className = 'unused';
+                    }
+                });
+            });
+			// Initialisation des infobulles du tableau
+			table.querySelectorAll('[title]').forEach(function (element) {
+				new bootstrap.Tooltip(element, {
+					placement: 'auto',
+					container: 'body',
+					trigger: 'hover'
+				});
+			});
+        } catch (error) {
+            message.textContent = 'Impossible de récupérer les informations';
+            console.error(error);
+        }
     });
-
-	// -------------------------------
-
-	//// EPCI
-
-	// Chiffres clés population pour EPCI
-
-	get_wfsdata("https://ows.region-bretagne.fr/geoserver/rb/wfs?",
-        {
-            "typeNames" : "rp_struct_pop_geom",
-            "propertyName" : "p_pop",
-            "CQL_FILTER" : "code_geo="+ c_siren +"AND millesime=2022"
-        },
-        function (data) {
-
-          // Transformation de la donnée JSON
-          var dataPopE_{{siren}} = data;
-
-          var features_{{siren}} = [];
-          features_{{siren}} = dataPopE_{{siren}}.features;
-
-          var jproperties_{{siren}} = dataPopE_{{siren}}.features.map(function (el) {
-            return el.properties;
-          });
-
-          var dataPopE_{{siren}} = jproperties_{{siren}}.map(function(obj) {
-            return obj.p_pop;
-		  });
-
-          document.getElementById("nb_pop_epci_{{siren}}").innerHTML=formatMillier(dataPopE_{{siren}});
-    });
-
-	// Tables des services pour le level Communes
-
-	 $.getJSON("https://geobretagne.fr/geoserver/megalis/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&typeName=services_organisme&OUTPUTFORMAT=application/json&PROPERTYNAME=organisme,adherent,service_idelibre,service_sdm,service_actes,service_pes,service_parapheur,service_cyber,service_partage,service_sobriete,service_accessibilite&CQL_FILTER=siren_epci%3D{{siren}}%20AND%20annee%3D2026%20AND%20level%3D%27Commune%27", function(result) {
-
-        var datajson_{{siren}} = result;
-
-        var dataE_{{siren}} = datajson_{{siren}};
-
-        var features_{{siren}} = [];
-        features_{{siren}} = dataE_{{siren}}.features;
-
-        var jproperties_{{siren}} = dataE_{{siren}}.features.map(function (el) {
-            return el.properties;
-        });
-        console.log(jproperties_{{siren}});
-
-        $.each(jproperties_{{siren}}, function(i,data){
-       //i is index of array
-       var r = "<tr class='uts'>"+
-                 "<td class='nom_org adherent"+data.adherent+"'>"+data.organisme+"</td>"+
-                 "<td class='service"+data.service_sdm+"'> <a data-tooltip='Salle des marchés publics : " + data.service_sdm+"'> ● </a></td>"+
-                 "<td class='service"+data.service_idelibre+"'><a data-tooltip='IdeliBre : " + data.service_idelibre+"'> ● </td>"+
-                 "<td class='service"+data.service_actes+"'><a data-tooltip='Télétransmission des actes : " + data.service_actes+"'> ● </td>"+
-                 "<td class='service"+data.service_pes+"'><a data-tooltip='Télétransmission des PES : " + data.service_pes+"'> ● </td>"+
-                 "<td class='service"+data.service_parapheur+"'><a data-tooltip='Parapheur électronique : " + data.service_parapheur+"'> ● </td>"+
-				 "<td class='service"+data.service_cyber+"'><a data-tooltip='Accompagnement cybersécurité : " + data.service_cyber+"'> ● </td>"+
-                 "<td class='service"+data.service_partage+"'><a data-tooltip='Partage et collaboration : " + data.service_partage+"'> ● </td>"+ 
-				 "<td class='service"+data.service_sobriete+"'><a data-tooltip='Accompagnement sobriété numérique : " + data.service_sobriete+"'> ● </td>"+ 
-				 "<td class='service"+data.service_accessibilite+"'><a data-tooltip='Accompagnement accessibilité numérique : " + data.service_accessibilite+"'> ● </td>"+                
-               "</tr>";
-       $(r).appendTo("#serviceTableEPCI_{{siren}}");
-     });
-
-
-    });
-
-
+})();
 </script>
-
-{{/features}}

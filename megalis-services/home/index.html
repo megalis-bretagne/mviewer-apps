@@ -1,0 +1,341 @@
+<div class="accueil-container">
+	<!-- Illustration -->
+	<div class="accueil-illustration">
+		<img src="apps/megalis-services/img/accueil.png" alt="Illustration Mégalis Bretagne">
+	</div>
+	<!-- Partie droite -->
+	<div class="accueil-content">
+		<!-- Contenu scrollable -->
+		<div class="accueil-scroll">
+			<!-- Présentation -->
+			<div class="accueil-intro">
+				<span class="accueil-label"> Mégalis Bretagne </span>
+				<h1>Usages des services numériques</h1>
+				<p> Préparer l'administration de demain et accompagner les agents dans ces mutations en proposant des services numériques mutualisés au niveau régional, telle est l'ambition renouvelée une fois encore avec le bouquet de services pour la période 2025-2029. </p>
+			</div>
+			<section class="accueil-section">
+				<h2>Prendre en main la carte</h2>
+				<p> Découvrez les fonctionnalités de l'application à travers trois tutoriels vidéo. </p>
+				<div class="accueil-tutorials">
+					<a class="accueil-tutorial" href="https://youtu.be/2PbOU7scs6U" target="_blank" rel="noopener noreferrer">
+						<div class="accueil-icon">
+							<i class="ri-play-circle-line"></i>
+						</div>
+						<div class="accueil-tutorial-info">
+							<strong>Consulter les usages d'un service</strong>
+							<p> Accéder à une information globale sur un service Mégalis </p>
+						</div>
+						<i class="ri-external-link-line"></i>
+					</a>
+					<a class="accueil-tutorial" href="https://youtu.be/8In6CX8NTds" target="_blank" rel="noopener noreferrer">
+						<div class="accueil-icon">
+							<i class="ri-play-circle-line"></i>
+						</div>
+						<div class="accueil-tutorial-info">
+							<strong>Explorer les usages d'un territoire</strong>
+							<p> Accéder à la vision synthétique des services utilisés sur un territoire </p>
+						</div>
+						<i class="ri-external-link-line"></i>
+					</a>
+					<a class="accueil-tutorial" href="https://youtu.be/Qp7TYubvGb8" target="_blank" rel="noopener noreferrer">
+						<div class="accueil-icon">
+							<i class="ri-play-circle-line"></i>
+						</div>
+						<div class="accueil-tutorial-info">
+							<strong>Intégrer la carte à son site internet</strong>
+							<p> Réutiliser un visualiseur simplifié dans son site internet </p>
+						</div>
+						<i class="ri-external-link-line"></i>
+					</a>
+				</div>
+			</section>
+			<!-- Données -->
+			<section class="accueil-section">
+				<h2>À propos des données</h2>
+				<p> Les données de cette application sont disponibles en open data sur GéoBretagne. Elles peuvent être librement consultées, téléchargées et réutilisées. </p>
+				<a class="accueil-link" href="https://geobretagne.fr/datahub/dataset/2fedae07-6854-47b1-a370-98153d4edde7" target="_blank" rel="noopener noreferrer">
+					Consulter les métadonnées </a>
+			</section>
+			<!-- Contact -->
+			<section class="accueil-section">
+				<h2>Contact</h2>
+				<p> Une question sur les données, l'application ou les services numériques ? </p>
+				<a class="accueil-link" href="https://services.megalis.bretagne.bzh/assistance/">
+					Contactez-nous </a>
+			</section>
+		</div>
+		<!-- Pied de page fixe -->
+		<div class="accueil-footer">
+			<button type="button" class="megalis-button" data-dismiss="modal" data-bs-dismiss="modal">
+				<i class="ri-arrow-right-line"></i> Accéder à la carte </button>
+		</div>
+	</div>
+</div>
+<style>
+	#help .modal-dialog {
+		width: 90%;
+		max-width: 1200px;
+	}
+
+	#help .modal-header {
+		border: none;
+	}
+
+	/* ========================================
+       Variables et structure générale
+       ======================================== */
+	.accueil-container {
+		--accueil-blue: #1E68B1;
+		--accueil-turquoise: #07BBB1;
+		--accueil-orange: #FD4B1E;
+		--accueil-text: #333;
+		--accueil-border: #e2e2e2;
+		display: grid;
+		grid-template-columns: 42% minmax(0, 1fr);
+		gap: 30px;
+		height: 70vh;
+		max-height: 750px;
+		padding: 10px;
+		font-family: "Open Sans", sans-serif;
+		color: var(--accueil-text);
+		box-sizing: border-box;
+	}
+
+	/* ========================================
+       Illustration
+       ======================================== */
+	.accueil-illustration {
+		min-height: 0;
+		overflow: hidden;
+		border-radius: 12px;
+		background: #c9e2e2;
+	}
+
+	.accueil-illustration img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+
+	/* ========================================
+       Contenu scrollable
+       ======================================== */
+	.accueil-content {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		min-height: 0;
+	}
+
+	.accueil-scroll {
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+		overflow-x: hidden;
+		padding: 5px 15px 5px 0;
+		scrollbar-width: thin;
+		scrollbar-color: #ccc transparent;
+	}
+
+	.accueil-container p {
+		font-size: 14px;
+		margin: 0 0 12px;
+	}
+
+	/* ========================================
+       Titres et introduction
+       ======================================== */
+	.accueil-label {
+		color: var(--accueil-blue);
+		font-size: 16px;
+		font-family: 'Signika';
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 1.2px;
+	}
+
+	.accueil-container h1 {
+		font-family: var(--mvcustom-fontSignika, "Signika", sans-serif);
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 1.15;
+		color: #1f2025;
+		margin: 0 0 15px;
+	}
+
+	.accueil-container h2 {
+		font-family: var(--mvcustom-fontSignika, "Signika", sans-serif);
+		font-size: 22px;
+		font-weight: 600;
+		color: #1f2025;
+		margin: 0 0 15px;
+	}
+
+	.accueil-section {
+		padding: 20px 0;
+		border-top: 1px solid var(--accueil-border);
+		margin-top: 15px;
+	}
+
+	.accueil-icon {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+		border-radius: 8px;
+		background: color-mix(in srgb, var(--accueil-blue) 10%, white);
+		color: var(--accueil-blue);
+		font-size: 21px;
+	}
+
+	/* ========================================
+       Liens
+       ======================================== */
+	.accueil-container .accueil-link {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 5px;
+		color: var(--accueil-blue);
+		font-size: 14px;
+		font-weight: 600;
+		text-decoration: none;
+		align-items: baseline;
+	}
+
+	.accueil-container .accueil-link:hover {
+		text-decoration: underline;
+	}
+
+	.accueil-link i {
+		font-size: 15px;
+	}
+
+	.accueil-footer {
+		padding-top: 15px;
+		margin-top: 10px;
+	}
+
+	.accueil-footer .megalis-button {
+		--button-color: var(--accueil-orange);
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		width: fit-content;
+		min-height: 44px;
+		box-sizing: border-box;
+		padding: 4px 16px 4px 52px;
+		background: color-mix(in srgb, var(--button-color) 20%, white);
+		border: none;
+		border-radius: 8px;
+		color: #000;
+		font-size: 14px;
+		font-weight: 600;
+		cursor: pointer;
+		transition: padding 0.5s ease;
+	}
+
+	.accueil-footer .megalis-button i {
+		position: absolute;
+		top: 4px;
+		left: 4px;
+		width: 36px;
+		height: 36px;
+		display: grid;
+		place-items: center;
+		background: var(--button-color);
+		color: white;
+		border-radius: 4px;
+		font-size: 18px;
+		transition: left 0.5s ease;
+	}
+
+	.accueil-footer .megalis-button:hover {
+		padding-left: 16px;
+		padding-right: 52px;
+		text-decoration: underline;
+	}
+
+	.accueil-footer .megalis-button:hover i {
+		left: calc(100% - 40px);
+	}
+
+	.accueil-tutorials {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.accueil-container .accueil-tutorial {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px;
+		border: 1px solid var(--accueil-border);
+		border-radius: 10px;
+		color: var(--accueil-text);
+		text-decoration: none;
+		transition: background 0.2s, border-color 0.2s;
+	}
+
+	.accueil-tutorial .accueil-icon {
+		background: color-mix(in srgb, var(--accueil-orange) 15%, white);
+		color: var(--accueil-orange);
+		font-size: 24px;
+	}
+
+	.accueil-tutorial-info {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.accueil-tutorial-info strong {
+		display: block;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.accueil-tutorial-info p {
+		font-size: 12px;
+		color: #666;
+		margin: 0;
+	}
+
+	.accueil-tutorial>i {
+		color: #888;
+		font-size: 16px;
+	}
+
+	.accueil-container .accueil-tutorial:hover {
+		background: color-mix(in srgb, var(--accueil-orange) 5%, white);
+		border-color: var(--accueil-orange);
+	}
+
+	.accueil-tutorial:hover strong {
+		text-decoration: underline;
+	}
+
+	/* ========================================
+       Responsive
+       ======================================== */
+	@media (max-width: 768px) {
+
+        #help .modal-dialog {
+            width: auto!important;
+        }
+		.accueil-container {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 15px;
+			padding: 5px;
+			height: auto;
+			max-height: fit-content;
+		}
+
+		.accueil-scroll {
+			padding-right: 10px;
+			overflow: hidden;
+		}
+	}
+</style>

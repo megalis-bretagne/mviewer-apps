@@ -7,13 +7,17 @@
     title="Usages des services numériques de Mégalis Bretagne"
     htmltitle="Usages des &lt;br&gt; services numériques"
     mouseposition="false" logo="apps/megalis-services/img/logo-megalis-bretagne.png" showhelp="false" 
-    help="apps/megalis-services/home/index.html" 
+    help="apps/megalis-services/home/index.html"
     iconhelp="ri-home-5-line" 
-    measuretools="true" exportpng="true" 
+    exportpng="true" 
     style="apps/megalis-services/css/megalisbzh.css" 
     favicon="apps/megalis-services/img/favicon_mbzh.ico" 
     langfile="apps/megalis-services/services.i18n.json"
-    togglealllayersfromtheme="true" home="https://www.megalis.bretagne.bzh/"/>
+    togglealllayersfromtheme="true" 
+    home="https://www.megalis.bretagne.bzh/"
+    templaterightinfopanel="allintabs"
+    templatemobileinfopanel="brut"
+    />
 
     <mapoptions maxzoom="19" projection="EPSG:3857" center="-220750.13768758904,6144925.57790189" zoom="8" projextent="-20037508.342789244, -20037508.342789244, 20037508.342789244, 20037508.342789244" />
 
@@ -53,26 +57,40 @@
     
     <olscompletion url="https://api-adresse.data.gouv.fr/search/" type="ban"/>
 
-    <searchparameters inputlabel="Recherche une collectivité" marker="true" imgurl="img/map_marker.png" imgwidth="50px" svgcolor="orange" localities="false" features="true" bbox="false" querymaponclick="true" closeafterclick="false"/>
+    <searchparameters inputlabel="Rechercher une collectivité" marker="true" imgurl="img/map_marker.png" imgwidth="50px" svgcolor="orange" localities="false" features="true" bbox="false" querymaponclick="true" closeafterclick="false"/>
 
     <themes>
         <theme name="Synthèse"  collapsed="false" id="theme0" icon="fas fa-angle-right">
         <layer id="synthese_user"
                 name="Synthèse des usages"
-                visible="false"
+                visible="true"
                 legendurl="apps/megalis-services/img/lgd_user.png"
                 url="apps/megalis-services/customlayers/synthese_user.js"
                 tooltip="true" fields="organisme" tooltipenabled="true"
                 queryable="true" featurecount="10"
                 type="customlayer"
                 opacity="1"
-                expanded="true"
-                searchable="true" searchengine="fuse" fusesearchkeys="level,organisme" fusesearchresult="{{organisme}} ({{level}})"
-                attribution="&lt;button id=&quot;filterbtn&quot; class=&quot;btn btn-default btn-raised btn-filter-legend&quot; onclick=&quot;filter.toggle();&quot; title=&quot;Filtrer les données&quot; accesskey=&quot;f&quot;&gt;&lt;span class=&quot;glyphicon glyphicon-filter&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt; Filtrer les entités&lt;/button&gt;&lt;/br&gt; Les collectivités &apos;Autres&apos; sont représentées par un point au centre de la commune &lt;/br&gt; Mégalis Bretagne"
+                expanded="false"
+                customcontrol="true"
+                customcontrolpath="apps/megalis-services/customcontrol"
+                attribution="Les collectivités &apos;Autres&apos; sont représentées par un point au centre de la commune &lt;/br&gt; Mégalis Bretagne"
                 metadata="https://geobretagne.fr/datahub/dataset/2fedae07-6854-47b1-a370-98153d4edde7"
                 metadata-csw="https://geobretagne.fr/geonetwork/srv/fre/csw?SERVICE=CSW&amp;VERSION=2.0.2&amp;REQUEST=GetRecordById&amp;elementSetName=full&amp;ID=2fedae07-6854-47b1-a370-98153d4edde7"
                 infopanel="right-panel">
                 <template url="apps/megalis-services/templates/synthese_user.mst"></template>
+            </layer>
+            <layer id="synthese_search"
+                name="Collectivités utilisatrices"
+                visible="true"
+                type="customlayer"
+                url="apps/megalis-services/customlayers/synthese_search.js"
+                tooltip="false"
+                queryable="false"
+                showintoc="false"
+                opacity="1"
+                searchable="true" searchengine="fuse" fusesearchkeys="organisme,siren,level" fusesearchresult="{{organisme}} - {{level}}"
+                attribution=""
+                metadata="https://geobretagne.fr/datahub/dataset/2fedae07-6854-47b1-a370-98153d4edde7">
             </layer>
             <layer id="services_organisme" name="Collectivités utilisatrices" type="wms"
                 url="{{data_server_url}}/geoserver/megalis/wms"
@@ -246,7 +264,7 @@
                     <template url="apps/megalis-services/templates/opendata.mst"></template>
                 </layer>
 		</theme>
-        <theme name="Pour votre cybersécurité"  collapsed="true" id="theme3" icon="fas fa-angle-right">
+        <!--<theme name="Pour votre cybersécurité"  collapsed="true" id="theme3" icon="fas fa-angle-right">
             <layer id="services_organisme" name="Parcours cybersécurité" type="wms"
                 url="{{data_server_url}}/geoserver/megalis/wms"
                 tiled="false"
@@ -265,7 +283,7 @@
                 infopanel="right-panel">
                 <template url="apps/megalis-services/templates/cyber.mst"></template>
             </layer>
-        </theme>
+        </theme>-->
         <theme name="Pour une démarche de sobriété et d’accessibilité"  collapsed="true" id="theme4" icon="fas fa-angle-right">
             <layer id="services_organisme" name="Accessibilité numérique" type="wms"
                 url="{{data_server_url}}/geoserver/megalis/wms"

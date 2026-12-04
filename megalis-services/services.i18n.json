@@ -1,5 +1,6 @@
 {
     "fr": {
-        "navbar.search.placeholder": "Rechercher une collectivité"
+        "navbar.search.placeholder": "Rechercher une collectivité",
+        "help.modal.title":""
     }
 }
