@@ -23,20 +23,21 @@
 				</div>
 				<progress class="synthese-progress" value="0" max="10" aria-label="Services utilisés"></progress>
 				<div class="synthese-list">
-					<div class="synthese-service" data-service-status="{{service_sdm}}" data-field="service_sdm" data-label="Salles des marchés publics" style="--service-color: #1E68B1">
+
+					<div class="synthese-service" data-service-status="{{service_cmonia}}" data-field="service_cmonia" data-label="CmoniA" style="--service-color: #1E68B1">
 						<div class="synthese-icon">
-							<img src="apps/megalis-services/img/marches.svg" alt="">
+							<img src="apps/megalis-services/img/cmonia.svg" alt="">
 						</div>
 						<div class="synthese-info">
-							<strong>Salles des marchés publics</strong>
-							<span class="synthese-used">{{nb_procedure}} procédures lancées</span>
+							<strong>CmoniA</strong>
+							<span class="synthese-used">Service utilisé</span>
 							<span class="synthese-unused">Service non utilisé</span>
 							<span class="synthese-missing">Statut inconnu</span>
 						</div>
 						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
 						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
 						<div class="synthese-actions">
-							<a href="https://services.megalis.bretagne.bzh/service/salle-des-marches-publics/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+							<a href="https://services.megalis.bretagne.bzh/service/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
 								<i class="ri-external-link-line"></i>
 							</a>
 						</div>
@@ -59,38 +60,38 @@
 							</a>
 						</div>
 					</div>
-					<div class="synthese-service" data-service-status="{{service_actes}}" data-field="service_actes" data-label="Télétransmission des actes" style="--service-color: #1E68B1">
+					<div class="synthese-service" data-service-status="{{service_projet}}" data-field="service_projet" data-label="Gestion de projets" style="--service-color: #1E68B1">
 						<div class="synthese-icon">
-							<img src="apps/megalis-services/img/flux_actes.svg" alt="">
+							<img src="apps/megalis-services/img/gestion_projets.svg" alt="">
 						</div>
 						<div class="synthese-info">
-							<strong>Télétransmission des actes</strong>
-							<span class="synthese-used">{{nb_actes}} actes transmis</span>
+							<strong>Gestion de projets</strong>
+							<span class="synthese-used">Service utilisé</span>
 							<span class="synthese-unused">Service non utilisé</span>
 							<span class="synthese-missing">Statut inconnu</span>
 						</div>
 						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
 						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
 						<div class="synthese-actions">
-							<a href="https://services.megalis.bretagne.bzh/service/teletransmission-des-actes-en-prefecture/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+							<a href="https://services.megalis.bretagne.bzh/service/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
 								<i class="ri-external-link-line"></i>
 							</a>
 						</div>
 					</div>
-					<div class="synthese-service" data-service-status="{{service_pes}}" data-field="service_pes" data-label="Télétransmission des flux PES" style="--service-color: #1E68B1">
+					<div class="synthese-service" data-service-status="{{service_tchat}}" data-field="service_tchat" data-label="Messagerie instantanée" style="--service-color: #1E68B1">
 						<div class="synthese-icon">
-							<img src="apps/megalis-services/img/flux_pes.svg" alt="">
+							<img src="apps/megalis-services/img/tchat.svg" alt="">
 						</div>
 						<div class="synthese-info">
-							<strong>Télétransmission des flux PES</strong>
-							<span class="synthese-used">{{nb_pes}} flux transmis</span>
+							<strong>Messagerie instantanée</strong>
+							<span class="synthese-used">Service utilisé</span>
 							<span class="synthese-unused">Service non utilisé</span>
 							<span class="synthese-missing">Statut inconnu</span>
 						</div>
 						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
 						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
 						<div class="synthese-actions">
-							<a href="https://services.megalis.bretagne.bzh/service/teletransmission-des-flux-comptables-en-tresorerie/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+							<a href="https://services.megalis.bretagne.bzh/service/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
 								<i class="ri-external-link-line"></i>
 							</a>
 						</div>
@@ -131,6 +132,115 @@
 							</a>
 						</div>
 					</div>
+					<div class="synthese-service" data-service-status="{{service_note}}" data-field="service_note" data-label="Prise de notes" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/notes.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Prise de notes</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_sdm}}" data-field="service_sdm" data-label="Salles des marchés publics" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/marches.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Salles des marchés publics</strong>
+							<span class="synthese-used">{{nb_procedure}} procédures lancées</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/salle-des-marches-publics/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_signature}}" data-field="service_signature" data-label="Signature en ligne" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/signature.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Signature en ligne</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_actes}}" data-field="service_actes" data-label="Télétransmission des actes" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/flux_actes.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Télétransmission des actes</strong>
+							<span class="synthese-used">{{nb_actes}} actes transmis</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/teletransmission-des-actes-en-prefecture/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_pes}}" data-field="service_pes" data-label="Télétransmission des flux PES" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/flux_pes.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Télétransmission des flux PES</strong>
+							<span class="synthese-used">{{nb_pes}} flux transmis</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/teletransmission-des-flux-comptables-en-tresorerie/" target="_blank" rel="noopener noreferrer" title="Découvrir le service" aria-label="Découvrir le service">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_visio}}" data-field="service_visio" data-label="Visioconférence" style="--service-color: #1E68B1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/visioconference.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Visioconférence</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+
 					<!--<div class="synthese-service" data-service-status="{{service_cyber}}" data-field="service_cyber" data-label="Accompagnement cybersécurité" style="--service-color: #4d4d4d">
 						<div class="synthese-icon">
 							<img src="apps/megalis-services/img/cyber.svg" alt="">
@@ -149,24 +259,6 @@
 							</a>
 						</div>
 					</div>-->
-					<div class="synthese-service" data-service-status="{{service_sobriete}}" data-field="service_sobriete" data-label="Accompagnement sobriété numérique" style="--service-color: #07BBB1">
-						<div class="synthese-icon">
-							<img src="apps/megalis-services/img/sobriete.svg" alt="">
-						</div>
-						<div class="synthese-info">
-							<strong>Accompagnement sobriété numérique</strong>
-							<span class="synthese-used">Service utilisé</span>
-							<span class="synthese-unused">Service non utilisé</span>
-							<span class="synthese-missing">Statut inconnu</span>
-						</div>
-						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
-						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
-						<div class="synthese-actions">
-							<a href="https://services.megalis.bretagne.bzh/service/parcours-sobriete-numerique-3/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
-								<i class="ri-external-link-line"></i>
-							</a>
-						</div>
-					</div>
 					<div class="synthese-service" data-service-status="{{service_accessibilite}}" data-field="service_accessibilite" data-label="Accompagnement accessibilité numérique" style="--service-color: #07BBB1">
 						<div class="synthese-icon">
 							<img src="apps/megalis-services/img/accessibilite.svg" alt="">
@@ -185,6 +277,42 @@
 							</a>
 						</div>
 					</div>
+					<div class="synthese-service" data-service-status="{{service_sobriete}}" data-field="service_sobriete" data-label="Accompagnement sobriété numérique" style="--service-color: #07BBB1">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/sobriete.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Accompagnement sobriété numérique</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/parcours-sobriete-numerique-3/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>					
+					<div class="synthese-service" data-service-status="{{service_espace_sur_demande}}" data-field="service_espace_sur_demande" data-label="Espace sur demande" style="--service-color: #FD4B1E">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/espace_sur_demande.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Espace sur demande</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
 					<div class="synthese-service" data-service-status="{{opendata_publie}}" data-field="opendata_publie" data-label="Publication en opendata" style="--service-color: #FD4B1E">
 						<div class="synthese-icon">
 							<img src="apps/megalis-services/img/opendata.svg" alt="">
@@ -199,6 +327,24 @@
 						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
 						<div class="synthese-actions">
 							<a href="https://services.megalis.bretagne.bzh/service/opendata/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
+								<i class="ri-external-link-line"></i>
+							</a>
+						</div>
+					</div>
+					<div class="synthese-service" data-service-status="{{service_rdv_en_ligne}}" data-field="service_rdv_en_ligne" data-label="Rendez-vous en ligne" style="--service-color: #FD4B1E">
+						<div class="synthese-icon">
+							<img src="apps/megalis-services/img/rdv_en_ligne.svg" alt="">
+						</div>
+						<div class="synthese-info">
+							<strong>Rendez-vous en ligne</strong>
+							<span class="synthese-used">Service utilisé</span>
+							<span class="synthese-unused">Service non utilisé</span>
+							<span class="synthese-missing">Statut inconnu</span>
+						</div>
+						<i class="ri-checkbox-circle-fill synthese-ok" title="Utilisé" aria-hidden="true"></i>
+						<i class="ri-indeterminate-circle-line synthese-no" title="Non utilisé" aria-hidden="true"></i>
+						<div class="synthese-actions">
+							<a href="https://services.megalis.bretagne.bzh/service/rendez-vous-en-ligne/" target="_blank" rel="noopener noreferrer" title="En savoir plus" aria-label="En savoir plus">
 								<i class="ri-external-link-line"></i>
 							</a>
 						</div>
