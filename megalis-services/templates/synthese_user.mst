@@ -358,7 +358,7 @@
 						<div>
 							<i class="ri-group-line"></i>
 							<strong class="synthese-pop">…</strong>
-							<small>Habitants en 2022</small>
+							<small>Habitants en 2023</small>
 						</div>
 						<div>
 							<i class="ri-government-line"></i>
@@ -727,7 +727,7 @@
             const lignes = await getWfs(
                 'https://ows.region-bretagne.fr/geoserver/rb/wfs',
                 'rp_struct_pop_geom', 'p_pop',
-                'code_geo=' + codePopulation + ' AND millesime=2022'
+                'code_geo=' + codePopulation + ' AND millesime=2023'
             );
             population.textContent = '—';
             if (lignes.length && lignes[0].p_pop != null && lignes[0].p_pop !== '') {
