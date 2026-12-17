@@ -39,7 +39,9 @@ const filter = (function () {
       var mvLayer = mviewer.getLayer(layerId) ? mviewer.getLayer(layerId).layer : null;
       // Should never happens but we could check if layer.id not already exist in _layersParams
       if (mvLayer && mvLayer.getVisible()) _visibleLayers.set(layerId, layer.filter);
-      _visibleFeatures.set(layerId, []);
+      if (!_visibleFeatures.has(layerId)) {
+          _visibleFeatures.set(layerId, []);
+      }
 
       nbLayers++;
       if (
@@ -68,13 +70,24 @@ const filter = (function () {
     var layersParams = mviewer.customComponents.filter.config.options.layers;
 
     layersParams.forEach((layer) => {
-      _layersFiltersParams.set(layer.layerId, layer.filter);
+        _layersFiltersParams.set(layer.layerId, layer.filter);
+    });
+
+    _prepareReadyLayers(layersParams);
+
+    layersParams.forEach((layer) => {
+        _observeLayer(layer.layerId);
     });
 
     if (_layersFiltersParams.size > 0) {
       // wait map ready and prepare layers to avoid empty filter panel
       mviewer.getMap().once("rendercomplete", function (e) {
         _prepareReadyLayers(layersParams);
+
+        layersParams.forEach((layer) => {
+            _observeLayer(layer.layerId);
+        });
+
         _initFilterPanel();
         handleFilterPlacement();
       });
@@ -96,6 +109,85 @@ const filter = (function () {
     $("#filterTitle").text(options.title);
     _setStyle(isLayerChange == false ? false : true);
   };
+
+  var _syncLayerFilters = function (layerId) {
+
+    const params = _layersFiltersParams.get(layerId);
+
+    // Recalculer les valeurs disponibles
+    _updateFeaturesDistinctValues(layerId);
+
+    // Appliquer les valeurs par défaut une seule fois
+    params.forEach(function (param) {
+
+        if (param.defaultValuesApplied) return;
+
+        if (!Array.isArray(param.defaultValues)) return;
+
+        param.defaultValuesApplied = true;
+
+        param.defaultValues.forEach(function (value) {
+
+            if (param.availableValues.includes(value)) {
+                _addFilterElementToList(
+                    layerId,
+                    param.attribut,
+                    value
+                );
+            }
+
+        });
+
+    });
+
+    // Réappliquer les filtres actifs
+    if (params.some(param => param.currentValues.length > 0)) {
+        _filterFeatures(layerId);
+    } else {
+        _manageFilterPanel();
+    }
+
+};
+
+var _observedLayers = new WeakSet();
+
+var _observeLayer = function (layerId) {
+
+    const layer = mviewer.getLayer(layerId)?.layer;
+
+    if (!layer || _observedLayers.has(layer)) return;
+
+    _observedLayers.add(layer);
+
+    const source = layer.getSource();
+
+    const vectorSource = source instanceof ol.source.Cluster
+        ? source.getSource()
+        : source;
+
+    vectorSource.on("featuresloadend", function () {
+        _syncLayerFilters(layerId);
+    });
+
+    layer.on("change:visible", function () {
+
+        if (layer.getVisible()) {
+            _syncLayerFilters(layerId);
+            $("#advancedFilter").show();
+          $("#filterbtn").addClass("active");
+        } else {
+            $("#advancedFilter").hide();
+            $("#filterbtn").removeClass("active");
+        }
+
+    });
+
+    // Si les données sont déjà disponibles
+    if (vectorSource.getFeatures().length) {
+        _syncLayerFilters(layerId);
+    }
+
+};
 
   /**
    * Public Method: _initFilterPanel
@@ -148,7 +240,7 @@ const filter = (function () {
         oLayer.on("change:visible", () => {
           filter.onLayerChange(layerId);
         });
-      }
+      }      
     }
   };
 
@@ -252,8 +344,12 @@ const filter = (function () {
         }
       }
 
-      if (layerId != _currentSelectedLayer) {
-        $("#" + destinationDivId).hide();
+      const isVisible = mviewer.getLayer(layerId).layer.getVisible();
+
+      if (layerId === _currentSelectedLayer && isVisible) {
+          $("#" + destinationDivId).show();
+      } else {
+          $("#" + destinationDivId).hide();
       }
       indexLayerId++;
     }

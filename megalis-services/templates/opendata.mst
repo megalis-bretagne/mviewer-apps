@@ -137,7 +137,7 @@
                 </div>
             </div>
             <!-- RÉUTILISATION DES DONNÉES  -->
-            <div class="opendata-reuse" hidden>
+            <div class="opendata-reuse" style="display: none;">
                 <!-- Bouton de retour -->
                 <button type="button"
                     class="service-stat-button service-back-button"
@@ -243,15 +243,6 @@
  */
 
 /* Navigation entre la synthèse et la réutilisation */
-.service-opendata .opendata-views,
-.service-opendata .opendata-summary,
-.service-opendata .opendata-reuse {
-    width: 100%;
-}
-
-.service-opendata .opendata-views [hidden] {
-    display: none !important;
-}
 
 /* BOUTON RETOUR                              */
 
@@ -543,24 +534,19 @@
     display: none;
 }
 
-/* ADAPTATION À LA LARGEUR DU PANNEAU         */
 
-.service-template .service-summary {
-    container-type: inline-size;
-}
 </style>
 
 <script>
-/* Affichage de la vue demandée, pour la collectivité sélectionnée */
 var showOpenDataView = function(element, showReuse) {
     var views = element.closest(".opendata-views");
     if (!views) return;
 
-    views.querySelector(".opendata-summary").hidden = showReuse;
-    views.querySelector(".opendata-reuse").hidden = !showReuse;
+    views.querySelector(".opendata-summary").style.display =
+        showReuse ? "none" : "block";
 
-    var item = views.closest(".item");
-    if (item) item.scrollTop = 0;
+    views.querySelector(".opendata-reuse").style.display =
+        showReuse ? "block" : "none";
 };
 
 /* Bascule aperçu / code HTML */

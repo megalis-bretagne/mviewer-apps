@@ -1,440 +1,287 @@
 {{#features}}
-	<li class="item" id ="templateRight" style="">
+	<li class="item service-template service-collectivites">
 		<h3 class="title-feature">{{organisme}}</h3>
-		<div id="select-features-list">
+		<div class="select-features-list">
 			<span class="select-features">{{level}}</span>
 			<span class="select-features">{{annee}}</span>
 			<span class="select-features">SIREN : {{siren}}</span>
-			<!-- Alerte: Chiffres de l'année en cours -->
-			<p class="warning warning-info{{annee}}">Les informations affichées représentent l'année en cours</p>
 		</div>
-
-		<div id="user-{{adherent}}">
-
-		    <!-- L'entité utilise le service -->
+		<div class="service-container" data-service-status="{{adherent}}" data-siren="{{siren}}" data-year="{{annee}}">
 			<div class="user-service-oui">
-				<p >Collectivité utilisatrice depuis le : {{date_adhesion}}</p>
-				<div class="service-block-user ">
-					<div class="backicon">
-						<div class="service-block-info-user">
-							<p class="number-user">{{nb_agent_megalis}}</p>
-							<p class="service-title"> Nombre de comptes actifs</p>
-							<p class="text-feature">pour l'entité et l'année sélectionnées</p>
+				<p class="collectivites-date">Collectivité utilisatrice depuis le : {{date_adhesion}}</p>
+				<div class="service-block collectivites-banner">
+					<div class="collectivites-illustration">
+						<div class="collectivites-info">
+							<div class="collectivites-number">{{nb_agent_megalis}}</div>
+							<p class="service-title">Nombre de comptes actifs</p>
+							<p class="service-description">Pour l'entité et l'année sélectionnées</p>
 						</div>
 					</div>
 				</div>
-				<!-- Chiffres clés + graphique -->
-				<div class="service-block-number row">
-						<div class="block-grey block-graph center">
-							<div id="idChart">
-								<canvas class="chart" id="ChartUsers_{{siren}}" style="height:170px;width: content-box;"></canvas>
-							</div>
-							<p class="title-chart-feature">Évolution du nombre de comptes actifs</p>
-								<p class="subtitle-number-feature">pour l'entité sélectionnée</p>
+				<div class="service-summary mt-4">
+					<div class="service-stat-block service-chart-block">
+						<div class="service-chart-container">
+							<canvas class="chart chart-collectivites"></canvas>
+							<p class="service-chart-empty" hidden>Données indisponibles</p>
 						</div>
-				</div>
-				<div class="acces-service" style="">
-					<div class="btn-link-user">
-						<a href="https://services.megalis.bretagne.bzh/tutoriel/bao-bouquet-de-services-2020-2024-premiers-pas/" target="_blank">En savoir plus</a>
+						<div class="service-chart-title">Évolution du nombre de comptes actifs</div>
+						<div class="service-chart-description">Pour l'entité sélectionnée</div>
 					</div>
 				</div>
-			</div>
-
-			<!-- L'entité n'utilise pas le service -->
-			<div class="user-service-non">
-				<div class="icon-block-user">
-					<img class="icon" src="apps/megalis-services/img/user.svg">
+				<div class="collectivites-link">
+					<a class="service-button" href="https://services.megalis.bretagne.bzh/service/" target="_blank" rel="noopener noreferrer">En savoir plus <i class="ri-arrow-right-up-line"></i>
+					</a>
 				</div>
-				<h2 class="user-title-feature-user">Oops !</h2>
-				<p class="text-feature">Il semble que cette collectivité n'a pas encore utilisé les services numériques proposés par Mégalis Bretagne cette année.</p>
-				<div class="btn-link-user">
-					<a href="https://www.megalis.bretagne.bzh/services-numeriques/presentation-du-bouquet-de-services/" target="_blank">En savoir plus</a>
-				</div>
-
 			</div>
-
+			<div class="synthese-panel my-4 user-service-non">
+				<p>Il semble que cette collectivité n'est pas utilisé les services numériques proposés par Mégalis Bretagne en {{annee}}</p>
+				<a class="service-button" href="https://services.megalis.bretagne.bzh/adhesion-conventions-et-charte/" target="_blank" rel="noopener noreferrer">En savoir plus <i class="ri-arrow-right-up-line"></i>
+				</a>
+			</div>			
 		</div>
-
 	</li>
-
+{{/features}}
 <style>
-
-	/* Définition des propriétés de style pour le service */
-	:root {
-		--mycolor:#161A30;
-		--mycolortheme1:#5FC0C3;
-		--myfont:'Inter', sans-serif;
-	}
-	/* */
-
-	#templateRight {
-		padding: 10px;
+	.service-collectivites {
+		--service-color: #13406E;
+		--service-icon: url("../img/user.svg");
+		--service-stat-gap: 15px;
 	}
 
-	.title-feature {
-		color: var(--mycolor);
-	    font-family: var(--myfont);
-	    font-size: 19px;
-	    line-height: 1.2;
-		font-weight: 700;
+	.service-collectivites .service-container[data-service-status="OUI"]>.user-service-non,
+	.service-collectivites .service-container[data-service-status="NON"]>.user-service-oui {
+		display: none;
 	}
 
-	.subtitle-feature {
-		color: var(--mycolor);
-		font-family:var(--myfont);
-		font-size:18px;
-		margin-top:7%;
-		line-height:1;
-	}
-
-	.text-feature, p {
-		font-family:var(--myfont);
-		color:#555;
-		font-size:13px;
-	}
-
-	.center{
-		text-align:center;
-	}
-
-	.block-grey {
-    	border-radius: 20px;
-    	background-color: #e2e2e28f;
-    	height: 250px;
-	}
-
-	.block-number{
-		padding: 50px 10px;
-	}
-
-	.block-graph{
-		padding: 25px;
-	}
-
-	/* Critères de selection des entités */
-
-	span.select-features {
-		background-color: var(--mycolor);
-		padding: 5px 10px;
-		color: white;
+	.service-collectivites .collectivites-warning {
 		font-size: 11px;
-		font-family: var(--myfont);
-		border-radius: 12px;
-	}
-
-	/* Message d'alerte sur la validité des informations */
-
-	p.warning {
-		font-size: 11px!important;
-		font-style: italic!important;
-		font-weight: 500!important;
-		margin: 10px 0px;
-	}
-
-	.warning-info2019, .warning-info2020 {
-		display:none;
-	}
-
-	.warning-info2021{
-		display:block;
-	}
-
-	/* Affichage du contenu selon usagers O/N */
-	#user-OUI .user-service-non {
-		display:none;
-	}
-
-	#user-NON .user-service-oui {
-		display:none;
-	}
-
-	/* --- Mise en fome USER-OUI --- */
-
-	.user-service-oui {
-		padding: 20px 0px;
-	}
-
-	.service-block-user {
-		background-color: var(--mycolortheme1);
-    	border-radius: 20px;
-	}
-
-	.service-block-info-user {
-		padding: 0px 0px 0px 140px;
-		/* color: white!important; */
-	}
-
-	.user-service-oui .icon-block {
-		width: 60px;
-		padding: 12px;
-		background-color: #ffffff33;
-		border-radius: 15px;
-		position: absolute;
-	}
-
-	.service-block-info-user p {
-		color: white;
-	}
-
-	p.service-title {
-		font-size: 14px;
-		font-weight: 600;
-		margin: 0;
-	}
-
-	p.number-user {
-		margin: 0;
-		font-size: 25px;
-		font-weight: 600;
-	}
-
-	.backicon {
-		background-image: url(apps/megalis-services/img/compte.svg);
-		background-repeat: no-repeat;
-		background-size: contain;
-		border-radius: 20px;
-		padding: 15px;
-	}
-
-	/* Numbers */
-
-	.service-block-number {
-		margin-top: 20px;
-		margin: 20px 0px;
-	}
-
-	.number-feature {
-		font-size: 24px;
-		font-weight: 600;
-		color: var(--mycolortheme1);
-		margin: 10px 0px 0px;
-	}
-
-	.title-number-feature {
-		font-weight: 600;
-		color: var(--mycolortheme1);
-		margin:0;
-	}
-
-	.subtitle-number-feature {
-		font-size: 10px;
 		font-style: italic;
+		margin: 10px 0;
 	}
 
-	/* Chart */
+	.service-collectivites .collectivites-date {
+		font-size: 13px;
+		margin: 20px 0 15px;
+	}
 
-	p.title-chart-feature {
+	.service-collectivites .collectivites-banner {
+		background: var(--service-color);
+		border-radius: 15px;
+		padding: 0;
+		overflow: hidden;
+	}
+
+	.service-collectivites .collectivites-illustration {
+		background: url("apps/megalis-services/img/compte.svg") no-repeat left bottom / auto 100%;
+		padding: 18px 15px 18px clamp(100px, 26%, 150px);
+		min-height: 120px;
+		display: flex;
+		align-items: center;
+	}
+
+	.service-collectivites .collectivites-info {
+		min-width: 0;
+	}
+
+	.service-collectivites .collectivites-info p {
+		color: white;
+		margin: 0;
+	}
+
+	.service-collectivites .collectivites-number {
+		color: white;
+		font-size: 30px;
+		font-weight: 700;
+		line-height: 1.2;
+		margin-bottom: 5px;
+	}
+
+	.service-collectivites .service-summary {
+		display: block;
+		min-width: 0;
+	}
+
+	.service-collectivites .service-stat-block {
+		background: white;
+		border: 1px solid #e2e2e2;
+		border-radius: 15px;
+		padding: 20px 15px;
+		min-width: 0;
+	}
+
+	.service-collectivites .service-chart-container {
+		position: relative;
+		height: 170px;
+		min-width: 0;
+		overflow: hidden;
+	}
+
+	.service-collectivites .service-chart-title {
+		text-align: center;
 		font-size: 12px;
 		font-weight: 600;
-		margin: 0;
+		margin-top: 10px;
 	}
 
-	/* Bouton en savoir plus */
-
-	.acces-service {
+	.service-collectivites .service-chart-description {
 		text-align: center;
-   		margin: 0 auto;
+		font-size: 11px;
+		color: #666;
 	}
 
-	/* --- Mise en fome USER-NON --- */
-
-	.user-service-non {
-		text-align:center;
-		padding: 50px;
+	.service-collectivites .collectivites-link {
+		text-align: center;
+		margin: 25px 0;
 	}
 
-	.user-service-non .icon-block-user {
-		background-color: var(--mycolortheme1);
-		opacity: 0.8;
-		width: 60px;
+	.service-collectivites .collectivites-link .service-button {
+		display: inline-flex;
+		color: var(--service-color);
+		border: 1px solid var(--service-color);
+		background: transparent;
+	}
+
+	.service-collectivites .collectivites-link .service-button:hover {
+		background: var(--service-color);
+		color: white;
+	}
+
+	.service-collectivites [hidden] {
+		display: none !important;
+	}
+
+	.service-collectivites .synthese-panel {
+		border: 1px solid #e2e2e2;
 		border-radius: 15px;
-		padding: 12px;
-		margin: 0 auto;
+		padding: 15px;
+		background: white;
+		min-width: 0;
 	}
-
-	h2.user-title-feature-user {
-		font-weight: 600!important;
-		color: var(--mycolortheme1);
-	}
-
-	.btn-link-user {
-		margin:40px 0px;
-	}
-
-	.btn-link-user a{
-		font-family: var(--myfont);
-		border: solid 1px #252525;
-		color: #252525;
-		padding: 8px 12px;
-		border-radius: 8px;
-		margin: 40px 0px;
-	}
-
-	.btn-link-user a:hover {
-		background-color: #252525;
-		color: white!important;
-		-webkit-transition: background-color 0.5s ease-out;
-		-moz-transition: background-color 0.5s ease-out;
-		-o-transition: background-color 0.5s ease-out;
-		transition: background-color 0.5s ease-out;
-	}
-
 </style>
+<script>
+	(function() {
+		const WFS_URL = "https://geobretagne.fr/geoserver/megalis/wfs";
+		const CHART_URL = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.0.2/chart.min.js";
+		const YEAR_MIN = null;
+		const YEAR_MAX = new Date().getFullYear();
 
-<script language="javascript">
+		function loadChart() {
+			if (typeof window.Chart === "function") return Promise.resolve(window.Chart);
+			if (!window.megalisChartPromise) {
+				window.megalisChartPromise = new Promise((resolve, reject) => {
+					const script = document.createElement("script");
+					script.src = CHART_URL;
+					script.onload = () => resolve(window.Chart);
+					script.onerror = () => {
+						window.megalisChartPromise = null;
+						script.remove();
+						reject(new Error("Impossible de charger Chart.js"));
+					};
+					document.head.appendChild(script);
+				});
+			}
+			return window.megalisChartPromise;
+		}
 
-  // Récupération du code_geo de l'entité selectionnée
-  var c_geo = [];
-            c_geo.push('{{siren}}');
-
-
-  // Définition d'une fonction get_wfsdata
-  function get_wfsdata(url, args, callback) {
-        var qs = {
-            "service" : "WFS",
-            "version" : "2.0.0",
-            "request" : "GetFeature",
-            "outputFormat" : "application/json"
-        };
-        $.getJSON(url + $.param($.extend(qs, args)), callback);
-    }
-
-
-  // CHART 1 - Création d'un graphique de l'évolution des flux PES
-
-  get_wfsdata("https://geobretagne.fr/geoserver/megalis/wfs?",
-        {
-            "typeNames" : "services_organisme",
-            "propertyName" : "annee,nb_agent_megalis",
-            "CQL_FILTER" : "siren="+ c_geo +""
-        },
-        function (data) {
-
-          /* Fonction pour ranger les données dans l'ordre croissant selon les années */
-          function sortByKey(array, key) {
-            return array.sort(function(a, b) {
-                var x = a[key]; var y = b[key];
-                return ((x < y) ? -1 : ((x > y) ? 1 : 0));
-            });
-            }
-
-          /* Transformation de la donnée JSON */
-
-          var dataUsers = data;
-
-
-          var features = [];
-          features = dataUsers.features;
-
-          var jproperties = dataUsers.features.map(function (el) {
-            return el.properties;
-          });
-
-          // Tri croissant des données selon l'année
-          var dataOrderbyYear = [];
-          dataOrderbyYear = sortByKey(jproperties,'annee');
-          console.log(dataOrderbyYear);
-
-          // Définition des variables pour le graphique
-          var labels = jproperties.map(function(obj) {
-            return obj.annee;
-          });
-          var dataNagents = jproperties.map(function(obj) {
-            return obj.nb_agent_megalis;
-          });;
-
-          // CRéation du graphique
-          var graph_evo_agents = {};
-
-          graph_evo_agents.getData = function () {
-            var data = {chart_agents: {labels:labels, data: {datasets:[dataNagents]}}};
-            console.log(data);
-            graph_evo_agents.drawChart(data);
-          };
-
-          graph_evo_agents.drawChart = function (data) {
-          var ctx = document.getElementById("ChartUsers_{{siren}}");
-          var ChartUsers_{{siren}} = new Chart(ctx, {
-                  type: 'bar',
-                  data: {
-                      labels: data.chart_agents.labels,
-                      datasets: [{
-                          label: "Compte(s) actif(s)",
-                          backgroundColor: "rgba(95,192,195,0.9)",
-                          borderColor: "rgba(95,192,195,0.9)",
-                          borderWidth: 0,
-						  borderRadius: 20,
-						  borderSkipped: false,
-						  barThickness: 10,
-      					  maxBarThickness: 20,
-                          hoverBackgroundColor: "rgba(95,192,195,1)",
-                          hoverBorderColor: "rgba(95,192,195,1)",
-                          data: data.chart_agents.data.datasets[0]
-                      }]
-                  },
-                  options: {
-                    maintainAspectRatio: false,
-    				responsive:true,
-					scales: {
-						x: {
-							ticks: {
-								font: {
-									family: 'Inter',
-									size: 12,
-									lineHeight: 2,
-								}
-							},
-							grid: {
-								display:false
-							}
-						},
-						y: {
-							ticks: {
-								font: {
-									family: 'Inter',
-									size: 12
-								}
-							}
-						}
+		function showEmpty(canvas, message) {
+			canvas.hidden = true;
+			const empty = canvas.parentElement.querySelector(".service-chart-empty");
+			empty.textContent = message;
+			empty.hidden = false;
+		}
+		async function drawEvolution(container) {
+			const canvas = container.querySelector(".chart-collectivites");
+			try {
+				const siren = container.dataset.siren;
+				if (!/^\d{9}$/.test(siren)) throw new Error("SIREN invalide");
+				let filter = "siren=" + siren;
+				if (YEAR_MIN !== null) filter += " AND annee >= " + YEAR_MIN;
+				filter += " AND annee <= " + YEAR_MAX;
+				const params = new URLSearchParams({
+					service: "WFS",
+					version: "2.0.0",
+					request: "GetFeature",
+					outputFormat: "application/json",
+					typeNames: "services_organisme",
+					propertyName: "annee,nb_agent_megalis",
+					CQL_FILTER: filter
+				});
+				const response = await fetch(WFS_URL + "?" + params);
+				if (!response.ok) throw new Error("Erreur WFS : " + response.status);
+				const data = await response.json();
+				const rows = data.features.map(f => f.properties).filter(p => p.annee != null).sort((a, b) => Number(a.annee) - Number(b.annee));
+				if (!canvas.isConnected) return;
+				if (!rows.length) {
+					showEmpty(canvas, "Données indisponibles");
+					return;
+				}
+				await loadChart();
+				if (!canvas.isConnected) return;
+				new Chart(canvas, {
+					type: "bar",
+					data: {
+						labels: rows.map(p => p.annee),
+						datasets: [{
+							label: "Compte(s) actif(s)",
+							data: rows.map(p => p.nb_agent_megalis == null || String(p.nb_agent_megalis).trim() === "" ? null : Number(p.nb_agent_megalis)),
+							backgroundColor: getComputedStyle(container).getPropertyValue("--service-color").trim() || "#13406E",
+							borderRadius: 0,
+							borderSkipped: false,
+							barPercentage: 0.95,
+							categoryPercentage: 0.75,
+							maxBarThickness: 50
+						}]
 					},
-					plugins: {
-						legend: {
-							labels: {
-								font: {
-									family: 'Inter',
-									size: 11
+					options: {
+						responsive: true,
+						maintainAspectRatio: false,
+						animation: false,
+						resizeDelay: 150,
+						scales: {
+							x: {
+								grid: {
+									display: false
+								},
+								ticks: {
+									font: {
+										family: "Open Sans",
+										size: 11
+									}
+								}
+							},
+							y: {
+								beginAtZero: true,
+								ticks: {
+									precision: 0,
+									font: {
+										family: "Open Sans",
+										size: 11
+									}
 								}
 							}
 						},
-						tooltip: {
-							titleFont: {
-									family: 'Inter'
+						plugins: {
+							legend: {
+								display: false
 							},
-							bodyFont: {
-									family: 'Inter',
+							tooltip: {
+								bodyFont: {
+									family: "Open Sans",
 									size: 11
-							},
-							callbacks: {
+								}
 							}
 						}
 					}
-                  }
-              });
-            };
-            if  (typeof Chart === 'function') {
-              graph_evo_agents.getData();
-          } else {
-              $.get('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.0.2/chart.min.js', function() {
-                graph_evo_agents.getData();
-
-              });
-          }
-        }
-    );
-
-
-
-
+				});
+			} catch (error) {
+				console.error("Collectivités - graphique", error);
+				if (canvas.isConnected) showEmpty(canvas, "Impossible de charger le graphique.");
+			}
+		}
+		document.querySelectorAll('.service-collectivites [data-service-status="OUI"]').forEach(container => {
+			if (container.dataset.chartsInitialized === "true") return;
+			container.dataset.chartsInitialized = "true";
+			drawEvolution(container);
+		});
+	})();
 </script>
-
-{{/features}}
