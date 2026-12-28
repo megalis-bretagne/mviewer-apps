@@ -6,6 +6,9 @@ on:
     branches:
       - main
     types:
+      - opened
+      - synchronize
+      - reopened
       - closed
 
 permissions:
@@ -13,6 +16,32 @@ permissions:
   packages: write
 
 jobs:
+  scan-pull-request:
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.0 (not an immutable release)
+        with:
+          persist-credentials: false
+
+      - name: Build image for scanning
+        uses: docker/build-push-action@v7.4.0 # v7.4.0 is an immutable release
+        with:
+          context: .
+          load: true
+          push: false
+          tags: mviewer-carto-services:pr-${{ github.event.pull_request.number }}
+
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0 # v0.36.0 is an immutable release
+        with:
+          image-ref: mviewer-carto-services:pr-${{ github.event.pull_request.number }}
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          #ignore-unfixed: true
+
   build-and-push:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
